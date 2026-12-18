@@ -5,18 +5,17 @@ export default {
     extend: {
       colors: {
         "warm-grey": "#1a1a1b",
-        "text-cream": "#f5f5dc",
-        "accent-amber": "#ffbf00",
-        // Additional vintage shades
+        "text-cream": "#fafafa",
+        "accent-amber": "#ffffff",
         vintage: {
           dark: "#0d0d0d",
-          grey: "#2a2a2b",
-          "grey-light": "#3a3a3b",
-          cream: "#f5f5dc",
-          "cream-dark": "#e5e5cc",
-          amber: "#ffbf00",
-          "amber-light": "#ffd700",
-          "amber-dark": "#cc9900",
+          grey: "#242426",
+          "grey-light": "#323235",
+          cream: "#fafafa",
+          "cream-dark": "#a1a1aa",
+          amber: "#ffffff",
+          "amber-light": "#a1a1aa",
+          "amber-dark": "#71717a",
         },
       },
       fontFamily: {
@@ -54,9 +53,9 @@ export default {
           "50%": { transform: "translateY(-10px)" },
         },
         glow: {
-          "0%": { boxShadow: "0 0 5px #ffbf00, 0 0 10px #ffbf00" },
+          "0%": { boxShadow: "0 0 5px rgba(255,255,255,0.15)" },
           "100%": {
-            boxShadow: "0 0 10px #ffbf00, 0 0 20px #ffbf00, 0 0 30px #ffbf00",
+            boxShadow: "0 0 15px rgba(255,255,255,0.3)",
           },
         },
         rotate: {
@@ -69,8 +68,8 @@ export default {
         },
       },
       boxShadow: {
-        "amber-glow": "0 0 20px rgba(255, 191, 0, 0.3)",
-        "amber-glow-lg": "0 0 30px rgba(255, 191, 0, 0.5)",
+        "amber-glow": "0 0 20px rgba(255, 255, 255, 0.15)",
+        "amber-glow-lg": "0 0 30px rgba(255, 255, 255, 0.25)",
       },
       backgroundImage: {
         grain:

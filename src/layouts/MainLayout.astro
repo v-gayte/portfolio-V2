@@ -10,19 +10,29 @@ interface Props {
 }
 
 const {
-  title = "Portfolio",
-  description = "Portfolio de Virgil",
+  title = "Virgil Gayte | Portfolio Ingénieur Informatique",
+  description = "Portfolio détaillé de Virgil Gayte, élève-ingénieur informatique au CESI Lyon et en échange à Multimedia University (Malaisie) : parcours, expériences ERP/.NET et projets Data & Logiciel.",
   lang = "fr",
-  image = "/og-image.jpg",
+  image,
 } = Astro.props;
 
 const siteUrl = Astro.site?.toString() || "https://portfolio.virgil-gayte.me";
-const canonicalURL = new URL(Astro.url.pathname, siteUrl);
-const ogImageURL = new URL(image, siteUrl);
 
-const targetLang = lang === "fr" ? "en" : "fr";
-const targetPath = Astro.url.pathname.replace(new RegExp(`^/${lang}`), `/${targetLang}`) || `/${targetLang}/`;
-const alternateURL = new URL(targetPath, siteUrl);
+let pathname = Astro.url.pathname;
+if (pathname.endsWith("index.html")) {
+  pathname = pathname.replace("index.html", "");
+}
+if (!pathname.endsWith("/")) {
+  pathname += "/";
+}
+
+const canonicalURL = new URL(pathname, siteUrl);
+const ogImageURL = image ? new URL(image, siteUrl) : null;
+
+const frPath = pathname.replace(/^\/(fr|en)\//, "/fr/");
+const enPath = pathname.replace(/^\/(fr|en)\//, "/en/");
+const frURL = new URL(frPath, siteUrl);
+const enURL = new URL(enPath, siteUrl);
 ---
 
 <!doctype html>
@@ -39,26 +49,24 @@ const alternateURL = new URL(targetPath, siteUrl);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
 
-    <!-- SEO Multilingue -->
-    <link rel="alternate" hreflang={lang} href={canonicalURL} />
-    <link rel="alternate" hreflang={targetLang} href={alternateURL} />
-    <link rel="alternate" hreflang="x-default" href={new URL("/fr/", siteUrl)} />
+    <!-- SEO Multilingue (normalisé avec slash final) -->
+    <link rel="alternate" hreflang="fr" href={frURL} />
+    <link rel="alternate" hreflang="en" href={enURL} />
+    <link rel="alternate" hreflang="x-default" href={frURL} />
 
-    <!-- Open Graph / Facebook - Cinematic Theme -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImageURL} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {ogImageURL && <meta property="og:image" content={ogImageURL} />}
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:card" content={ogImageURL ? "summary_large_image" : "summary"} />
     <meta property="twitter:url" content={canonicalURL} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={ogImageURL} />
+    {ogImageURL && <meta property="twitter:image" content={ogImageURL} />}
 
     <!-- Fonts - Roboto Slab & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,7 +89,7 @@ const alternateURL = new URL(targetPath, siteUrl);
         font-family:
           "Inter", "Geist Sans", ui-sans-serif, system-ui, sans-serif;
         background-color: #1a1a1b;
-        color: #f5f5dc;
+        color: #fafafa;
         line-height: 1.6;
         overflow-x: hidden;
       }

@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /*.pdf
 Allow: /
 
 Sitemap: https://portfolio.virgil-gayte.me/sitemap-index.xml

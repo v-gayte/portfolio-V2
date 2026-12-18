@@ -7,18 +7,23 @@ const t = useTranslations(lang);
 ---
 
 <MainLayout
-  title={`${t("contact.title")} | Virgil`}
-  description="Contactez-moi pour discuter de vos projets"
+  title="Contact & Stage Mars 2027 | Virgil Gayte"
+  description="Contactez Virgil Gayte pour une opportunité de stage de 4 mois dès mars 2027 en Développement Logiciel (Python, C#/.NET) ou Data (Lyon & France)."
   lang={lang}
 >
   <main
-    class="min-h-[calc(100vh-80px)] bg-warm-grey px-8 py-6 md:px-16 flex items-center"
+    class="min-h-[calc(100vh-80px)] bg-warm-grey px-8 py-8 md:px-16 flex items-center"
   >
     <div
-      class="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-8 items-center mt-8"
+      class="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-10 items-center mt-4"
     >
       <!-- Left Column: Info -->
       <div class="animate-fade-in-up text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1 mb-4 border border-emerald-500/30 bg-emerald-500/10 rounded-full text-emerald-300 text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Disponible · Stage 4 mois dès mars 2027
+        </div>
+
         <h1
           class="text-4xl md:text-5xl font-slab font-bold text-text-cream mb-4"
         >
@@ -27,8 +32,7 @@ const t = useTranslations(lang);
         <p
           class="text-vintage-cream-dark text-base md:text-lg font-sans mb-6 leading-relaxed max-w-md"
         >
-          Un projet en tête ? Une question ? Ou simplement pour dire bonjour. Je
-          suis toujours ouvert aux nouvelles opportunités.
+          À la recherche d'un stagiaire autonome en <strong class="text-text-cream">Développement Logiciel</strong> ou <strong class="text-text-cream">Data</strong> à partir de mars 2027 (Lyon / France) ? Écrivez-moi directement par e-mail, sur LinkedIn ou via ce formulaire.
         </p>
 
         <div class="space-y-4">
@@ -36,13 +40,13 @@ const t = useTranslations(lang);
             <div
               class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-accent-amber/50 transition-colors"
             >
-              <span class="text-accent-amber">@</span>
+              <span class="text-accent-amber font-mono">@</span>
             </div>
             <div>
-              <div class="text-sm text-vintage-cream-dark">Email</div>
+              <div class="text-xs text-vintage-cream-dark">Email</div>
               <a
                 href="mailto:virgil.gayte@gmail.com"
-                class="font-mono text-lg hover:text-accent-amber transition-colors"
+                class="font-mono text-base md:text-lg hover:text-accent-amber transition-colors"
                 data-hoverable>virgil.gayte@gmail.com</a
               >
             </div>
@@ -52,14 +56,34 @@ const t = useTranslations(lang);
             <div
               class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-accent-amber/50 transition-colors"
             >
-              <span class="text-accent-amber">in</span>
+              <span class="text-accent-amber font-mono">in</span>
             </div>
             <div>
-              <div class="text-sm text-vintage-cream-dark">LinkedIn</div>
+              <div class="text-xs text-vintage-cream-dark">LinkedIn</div>
               <a
                 href="https://www.linkedin.com/in/virgil-gayte/"
-                class="font-mono text-lg hover:text-accent-amber transition-colors"
-                data-hoverable>virgil-gayte</a
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-base md:text-lg hover:text-accent-amber transition-colors"
+                data-hoverable>linkedin.com/in/virgil-gayte</a
+              >
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-vintage-cream group">
+            <div
+              class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-accent-amber/50 transition-colors"
+            >
+              <span class="text-accent-amber font-mono">&lt;/&gt;</span>
+            </div>
+            <div>
+              <div class="text-xs text-vintage-cream-dark">GitHub</div>
+              <a
+                href="https://github.com/v-gayte"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-base md:text-lg hover:text-accent-amber transition-colors"
+                data-hoverable>github.com/v-gayte</a
               >
             </div>
           </div>
@@ -68,13 +92,13 @@ const t = useTranslations(lang);
 
       <!-- Right Column: Form -->
       <div
-        class="bg-vintage-grey/20 border border-white/5 p-8 rounded-2xl backdrop-blur-sm animate-fade-in-up delay-200"
+        class="bg-vintage-grey/30 border border-white/10 p-8 rounded-2xl backdrop-blur-sm animate-fade-in-up delay-200"
       >
-        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-6">
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
           <input type="hidden" name="access_key" value="b6f06aec-c907-4254-bb8b-d4202a95c78b" />
-          
-          <!-- Honeypot Spam Protection -->
-          <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+          <input type="hidden" name="subject" value="Nouveau message depuis le Portfolio (virgil-gayte.me)" />
+          <input type="hidden" name="from_name" value="Portfolio Virgil Gayte" />
+          <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
 
           <div class="space-y-2">
             <label
@@ -85,8 +109,8 @@ const t = useTranslations(lang);
               type="text"
               id="name"
               name="name"
-              class="w-full bg-vintage-dark/50 border border-white/10 rounded-lg px-4 py-3 text-text-cream focus:ring-1 focus:ring-accent-amber focus:border-accent-amber outline-none transition-all placeholder:text-white/20"
-              placeholder="Votre nom"
+              class="w-full bg-vintage-dark/60 border border-white/15 rounded-lg px-4 py-3 text-text-cream focus:ring-1 focus:ring-accent-amber focus:border-accent-amber outline-none transition-all placeholder:text-white/30"
+              placeholder="Votre nom / Entreprise"
               required
             />
           </div>
@@ -100,7 +124,7 @@ const t = useTranslations(lang);
               type="email"
               id="email"
               name="email"
-              class="w-full bg-vintage-dark/50 border border-white/10 rounded-lg px-4 py-3 text-text-cream focus:ring-1 focus:ring-accent-amber focus:border-accent-amber outline-none transition-all placeholder:text-white/20"
+              class="w-full bg-vintage-dark/60 border border-white/15 rounded-lg px-4 py-3 text-text-cream focus:ring-1 focus:ring-accent-amber focus:border-accent-amber outline-none transition-all placeholder:text-white/30"
               placeholder="votre@email.com"
               required
             />
@@ -115,21 +139,21 @@ const t = useTranslations(lang);
             <textarea
               id="message"
               name="message"
-              rows="3"
-              class="w-full bg-vintage-dark/50 border border-white/10 rounded-lg px-4 py-3 text-text-cream focus:ring-1 focus:ring-accent-amber focus:border-accent-amber outline-none transition-all placeholder:text-white/20 resize-none"
-              placeholder="Parlez-moi de votre projet..."
+              rows="4"
+              class="w-full bg-vintage-dark/60 border border-white/15 rounded-lg px-4 py-3 text-text-cream focus:ring-1 focus:ring-accent-amber focus:border-accent-amber outline-none transition-all placeholder:text-white/30 resize-none"
+              placeholder="Bonjour Virgil, nous recherchons un stagiaire pour mars 2027..."
               required></textarea>
           </div>
 
           <button
             type="submit"
             id="submit-btn"
-            class="w-full bg-accent-amber text-warm-grey font-bold py-3 px-6 rounded-lg hover:bg-vintage-amber-light transition-all transform hover:-translate-y-0.5"
+            class="w-full bg-accent-amber text-warm-grey font-bold py-3 px-6 rounded-lg hover:bg-vintage-amber-light transition-all transform hover:-translate-y-0.5 cursor-pointer"
             data-hoverable
           >
             {t("contact.submit")}
           </button>
-          
+
           <div id="result" class="hidden text-center mt-4 p-3 rounded-lg text-sm font-medium transition-all"></div>
         </form>
       </div>
@@ -138,64 +162,61 @@ const t = useTranslations(lang);
 </MainLayout>
 
 <script>
-  const form = document.getElementById('contact-form') as HTMLFormElement;
-  const result = document.getElementById('result');
-  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
-  const originalBtnText = submitBtn ? submitBtn.innerText : 'Envoyer';
+  const form = document.getElementById("contact-form") as HTMLFormElement;
+  const result = document.getElementById("result");
+  const submitBtn = document.getElementById("submit-btn") as HTMLButtonElement;
 
   if (form && result && submitBtn) {
-    form.addEventListener('submit', function(e) {
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
-      
+
       const formData = new FormData(form);
       const object = Object.fromEntries(formData);
       const json = JSON.stringify(object);
 
-      result.classList.remove('hidden');
-      result.classList.remove('bg-red-500/20', 'text-red-300', 'border', 'border-red-500/50');
-      result.classList.remove('bg-green-500/20', 'text-green-300', 'border', 'border-green-500/50');
-      
-      result.classList.add('text-vintage-cream-dark');
-      result.innerHTML = "Envoi en cours...";
-      
-      submitBtn.disabled = true;
-      submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      result.classList.remove("hidden");
+      result.classList.remove("bg-red-500/20", "text-red-300", "border", "border-red-500/50");
+      result.classList.remove("bg-green-500/20", "text-green-300", "border", "border-green-500/50");
 
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
+      result.classList.add("text-vintage-cream-dark");
+      result.innerHTML = "Envoi en cours...";
+
+      submitBtn.disabled = true;
+      submitBtn.classList.add("opacity-50", "cursor-not-allowed");
+
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          "Content-Type": "application/json",
+          Accept: "application/json",
         },
-        body: json
+        body: json,
       })
-      .then(async (response) => {
-        let json = await response.json();
-        if (response.status == 200) {
-          result.classList.add('bg-green-500/20', 'text-green-300', 'border', 'border-green-500/50');
-          result.classList.remove('text-vintage-cream-dark');
-          result.innerHTML = "Message envoyé avec succès ! Je vous répondrai au plus vite.";
-          form.reset();
-        } else {
-          console.log(response);
-          result.classList.add('bg-red-500/20', 'text-red-300', 'border', 'border-red-500/50');
-          result.classList.remove('text-vintage-cream-dark');
-          result.innerHTML = json.message || "Une erreur est survenue.";
-        }
-      })
-      .catch(error => {
-        console.log(error);
-        result.classList.add('bg-red-500/20', 'text-red-300', 'border', 'border-red-500/50');
-        result.classList.remove('text-vintage-cream-dark');
-        result.innerHTML = "Une erreur est survenue lors de l'envoi.";
-      })
-      .then(function() {
-        submitBtn.disabled = false;
-        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-        setTimeout(() => {
-          result.classList.add('hidden');
-        }, 5000);
-      });
+        .then(async (response) => {
+          const resJson = await response.json();
+          if (response.ok && resJson.success) {
+            result.classList.add("bg-green-500/20", "text-green-300", "border", "border-green-500/50");
+            result.classList.remove("text-vintage-cream-dark");
+            result.innerHTML = "Message envoyé avec succès ! Je vous répondrai au plus vite.";
+            form.reset();
+          } else {
+            result.classList.add("bg-red-500/20", "text-red-300", "border", "border-red-500/50");
+            result.classList.remove("text-vintage-cream-dark");
+            result.innerHTML = resJson.message || "Une erreur est survenue.";
+          }
+        })
+        .catch(() => {
+          result.classList.add("bg-red-500/20", "text-red-300", "border", "border-red-500/50");
+          result.classList.remove("text-vintage-cream-dark");
+          result.innerHTML = "Une erreur est survenue lors de l'envoi.";
+        })
+        .then(function () {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove("opacity-50", "cursor-not-allowed");
+          setTimeout(() => {
+            result.classList.add("hidden");
+          }, 5000);
+        });
     });
   }
 </script>

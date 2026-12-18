@@ -19,6 +19,7 @@ export default defineConfig({
   },
 
   integrations: [mdx(), react(), sitemap({
+    filter: (page) => page !== "https://portfolio.virgil-gayte.me/",
     i18n: {
       defaultLocale: "fr",
       locales: {

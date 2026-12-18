@@ -7,108 +7,277 @@ const t = useTranslations(lang);
 
 const projects = [
   {
-    title: "My Portal",
-    category: "Web Design",
-    description: "Web hub connecting all my professional and personal IT projects.",
-    tech: ["Astro", "React", "Tailwind"],
-    image: "/placeholder-portal.jpg",
+    id: "ml-attrition",
+    code: "ML · DATA SCIENCE",
+    year: "2026",
+    title: "HR Attrition Prediction",
+    category: "Data & Machine Learning",
+    description:
+      "End-to-end supervised classification pipeline in Python to predict employee turnover and uncover key attrition drivers.",
+    details: [
+      "Merged, cleaned, and imputed missing values across multiple HR, survey, and time-tracking datasets.",
+      "Engineered domain features, applied StandardScaler normalization, and conducted exploratory visual analysis with Matplotlib and Seaborn.",
+      "Benchmarked supervised models using StratifiedKFold cross-validation and tuned hyperparameters via GridSearchCV (Random Forest, Logistic Regression, SVM).",
+    ],
+    tech: ["Python", "Pandas", "NumPy", "Scikit-learn", "Seaborn"],
     links: {
-      details: true,
-      github: "https://github.com/v-gayte/portail",
-      visit: "https://virgil-gayte.me/"
-    }
-  },
-  {
-    title: "EventFlow",
-    category: "Web Development",
-    description: "SaaS application for managing and creating collaborative events.",
-    tech: ["Next.js", "TypeScript", "SQL"],
-    image: "",
-    links: {
-      details: true,
       github: null,
-      visit: "https://eventflow.virgil-gayte.me/"
-    }
+      visit: null,
+    },
   },
   {
-    title: "File Randomizer",
-    category: "Development",
-    description: "Audio file management and random playback tool for physical media players.",
-    tech: ["Python", "Tkinter"],
-    image: "",
+    id: "bigdata-bi",
+    code: "BIG DATA · BI",
+    year: "2026",
+    title: "Healthcare Big Data & BI Analytics",
+    category: "Data Engineering & BI",
+    description:
+      "GDPR-compliant analytical pipeline on hospital datasets combining Python ingestion, optimized Apache Hive storage, and Power BI reporting.",
+    details: [
+      "Implemented Privacy-by-Design Python ingestion scripts to pseudonymize and anonymize PII records prior to central storage.",
+      "Designed physical data models for sub-2-minute analytical queries in Apache Hive / HiveQL using columnar formats (ORC/Parquet), time partitioning, bucketing, and materialized views.",
+      "Built interactive executive dashboards in Microsoft Power BI using Power Query transformations and DAX measures.",
+    ],
+    tech: ["Python", "Apache Hive", "HiveQL", "Power BI", "DAX"],
     links: {
-      details: true,
+      github: null,
+      visit: null,
+    },
+  },
+  {
+    id: "selfhost-infra",
+    code: "LINUX · COOLIFY",
+    year: "2025 – 2026",
+    title: "Self-Hosted Infra & Web Portal",
+    category: "Systems & Deployment",
+    description:
+      "Administration of a dedicated Linux server hosting my web ecosystem (*.virgil-gayte.me), DNS/SSL zones, and Git-based continuous deployment via Coolify.",
+    details: [
+      "Configured and secured a dedicated Linux server running Coolify to automate continuous deployment of personal web services from GitHub.",
+      "Managed domain names, subdomains, DNS records, reverse proxy routing, and automated SSL certificates.",
+      "Built a bilingual central portal (FR/EN) acting as a unified entry point to my hosted apps, resume, and engineering portfolio.",
+    ],
+    tech: ["Linux", "Coolify", "DNS / SSL", "Git"],
+    links: {
+      github: "https://github.com/v-gayte/portail",
+      visit: "https://virgil-gayte.me/en/",
+    },
+  },
+  {
+    id: "eventflow",
+    code: "SELF-HOSTED APP",
+    year: "2026",
+    title: "EventFlow",
+    category: "Web Deployment & SQL",
+    description:
+      "Collaborative event planning and polling web application backed by a SQL database and deployed in production on my Coolify server.",
+    details: [
+      "Used AI-assisted rapid UI prototyping to address a practical group event scheduling and polling workflow.",
+      "Structured relational SQL persistence and managed production environment configuration.",
+      "Self-hosted on a dedicated subdomain (eventflow.virgil-gayte.me) with continuous updates and monitoring via Coolify.",
+    ],
+    tech: ["SQL", "Coolify", "Linux", "DNS / SSL"],
+    links: {
+      github: null,
+      visit: "https://eventflow.virgil-gayte.me/",
+    },
+  },
+  {
+    id: "file-randomizer",
+    code: "PYTHON TOOL",
+    year: "2025",
+    title: "Audio File Randomizer",
+    category: "Python Development",
+    description:
+      "Lightweight Python desktop utility to manage, rename, and shuffle local audio libraries for hardware players lacking reliable shuffle modes.",
+    details: [
+      "Built a desktop utility in Python with a Tkinter GUI to organize and randomize audio file ordering on removable drives.",
+      "Handled cross-folder file operations safely while preserving compatibility with physical audio players.",
+    ],
+    tech: ["Python", "Tkinter"],
+    links: {
       github: "https://github.com/v-gayte/file_randomizer",
-      visit: null
-    }
-  }
+      visit: null,
+    },
+  },
+  {
+    id: "algo-cpp",
+    code: "ALGO · C/C++",
+    year: "2024 – 2025",
+    title: "Graph Optimization, C++ OOP & Embedded",
+    category: "Algorithms & Systems",
+    description:
+      "Academic engineering projects covering combinatorial graph routing in Python, Conway's Game of Life in C++/SFML, and an embedded weather station.",
+    details: [
+      "Combinatorial optimization in Python: urban graph matrix modeling, Eulerian routing (Hierholzer's algorithm), and asymptotic complexity analysis.",
+      "Object-oriented C++ design: modular implementation of Conway's Game of Life with real-time graphical rendering in SFML.",
+      "Embedded C/C++ systems: multi-sensor data acquisition and processing for an autonomous IoT weather station.",
+    ],
+    tech: ["Python", "C++", "SFML", "Embedded C"],
+    links: {
+      github: null,
+      visit: null,
+    },
+  },
 ];
 ---
 
 <MainLayout
-  title={`${t("projects.title")} | Virgil`}
-  description="My recent projects and experiments"
+  title="Data, Software & Infrastructure Projects | Virgil Gayte"
+  description="Explore Virgil Gayte's technical projects: Machine Learning in Python (Scikit-learn, Pandas), Healthcare Big Data & Power BI, Linux/Coolify self-hosting, and Python/C++ applications."
   lang={lang}
 >
   <main class="min-h-screen bg-warm-grey px-8 py-12 md:px-16">
     <div class="max-w-7xl mx-auto">
-      <header class="mb-16 animate-fade-in-up">
+      <header class="mb-14 animate-fade-in-up">
         <h1 class="text-4xl md:text-6xl font-slab font-bold text-text-cream mb-4">
           {t("projects.title")}<span class="text-accent-amber">.</span>
         </h1>
-        <p class="text-vintage-cream-dark text-lg md:text-xl font-sans max-w-2xl">
-          A selection of recent work, from web design to complex applications.
+        <p class="text-vintage-cream-dark text-lg md:text-xl font-sans max-w-3xl">
+          Selected academic and personal engineering projects across data science, software development, and Linux server self-hosting.
         </p>
       </header>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-fade-in-up delay-200">
         {projects.map((project) => (
-          <article class="flex flex-col h-full bg-vintage-grey/30 border border-white/5 rounded-xl overflow-hidden hover:border-accent-amber/50 transition-all duration-500 hover:bg-vintage-grey/50 hover:-translate-y-1">
-            <div class="aspect-video bg-vintage-grey-light w-full flex items-center justify-center overflow-hidden relative group">
-               <!-- Placeholder or Image -->
-               <div class="w-full h-full bg-gradient-to-br from-white/5 to-white/0 group-hover:scale-105 transition-transform duration-700"></div>
+          <article class="flex flex-col h-full bg-vintage-grey/40 border border-white/10 rounded-xl overflow-hidden hover:border-accent-amber/50 transition-all duration-500 hover:bg-vintage-grey/60 hover:-translate-y-1 shadow-xl">
+            <!-- Styled Technical Banner -->
+            <div class="px-6 py-4 bg-gradient-to-r from-vintage-dark/80 via-vintage-grey to-vintage-grey-light/40 border-b border-white/10 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-accent-amber"></span>
+                <span class="font-mono text-[11px] tracking-widest text-accent-amber uppercase">
+                  {project.code}
+                </span>
+              </div>
+              <span class="font-mono text-xs text-vintage-cream-dark/60">
+                {project.year}
+              </span>
             </div>
-            
+
             <div class="p-6 flex flex-col flex-grow">
-              <div class="flex justify-between items-start mb-4">
-                <span class="text-xs font-mono text-accent-amber border border-accent-amber/30 px-2 py-1 rounded">
+              <div class="flex justify-between items-start mb-3">
+                <span class="text-xs font-mono text-vintage-cream-dark bg-white/5 border border-white/10 px-2.5 py-1 rounded">
                   {project.category}
                 </span>
               </div>
-              
-              <h3 class="text-2xl font-slab font-bold text-text-cream mb-2">
+
+              <h2 class="text-2xl font-slab font-bold text-text-cream mb-2.5">
                 {project.title}
-              </h3>
-              
-              <p class="text-vintage-cream-dark text-sm mb-6 line-clamp-3 flex-grow">
+              </h2>
+
+              <p class="text-vintage-cream-dark text-sm mb-5 leading-relaxed flex-grow">
                 {project.description}
               </p>
 
               <div class="flex flex-wrap gap-2 mb-6">
-                {project.tech.map(tech => (
-                  <span class="text-xs text-vintage-cream/60">#{tech}</span>
+                {project.tech.map((tech) => (
+                  <span class="text-xs font-mono px-2 py-0.5 rounded bg-accent-amber/10 border border-accent-amber/20 text-accent-amber">
+                    {tech}
+                  </span>
                 ))}
               </div>
 
               <!-- Action Buttons -->
-              <div class="flex flex-wrap gap-3 mt-auto pt-4 border-t border-white/5">
-                <button class="px-4 py-2 bg-white/5 hover:bg-white/10 text-vintage-cream text-sm rounded transition-colors flex-1 text-center" data-hoverable>
+              <div class="flex flex-wrap gap-2.5 mt-auto pt-4 border-t border-white/10">
+                <button
+                  type="button"
+                  data-modal-open={`dialog-${project.id}`}
+                  class="px-4 py-2 bg-white/5 hover:bg-white/15 border border-white/10 text-vintage-cream text-sm font-sans rounded transition-colors flex-1 text-center cursor-pointer"
+                  data-hoverable
+                >
                   {t("project.more")}
                 </button>
-                
+
                 {project.links?.github && (
-                  <a href={project.links.github} target="_blank" rel="noopener noreferrer" class="px-4 py-2 border border-white/10 hover:border-white/30 text-vintage-cream text-sm rounded transition-colors flex items-center gap-2" data-hoverable>
+                  <a
+                    href={project.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-2 border border-white/15 hover:border-accent-amber/50 text-vintage-cream text-sm font-sans rounded transition-colors flex items-center justify-center gap-1.5"
+                    data-hoverable
+                  >
                     GitHub
                   </a>
                 )}
-                
+
                 {project.links?.visit && (
-                  <a href={project.links.visit} target="_blank" rel="noopener noreferrer" class="px-4 py-2 border border-accent-amber/30 hover:bg-accent-amber/10 text-accent-amber text-sm rounded transition-colors flex items-center gap-2" data-hoverable>
-                    Visit
+                  <a
+                    href={project.links.visit}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-2 bg-accent-amber text-warm-grey font-semibold hover:bg-vintage-amber-light text-sm font-sans rounded transition-colors flex items-center justify-center gap-1.5"
+                    data-hoverable
+                  >
+                    Visit ↗
                   </a>
                 )}
               </div>
             </div>
+
+            <!-- Project Detail Modal -->
+            <dialog
+              id={`dialog-${project.id}`}
+              class="project-dialog m-auto bg-vintage-grey text-text-cream border border-white/25 rounded-xl p-6 md:p-8 max-w-xl w-[92%] backdrop:bg-black/75 shadow-2xl"
+            >
+              <div class="flex items-start justify-between gap-4 mb-3">
+                <div>
+                  <span class="text-xs font-mono text-accent-amber uppercase tracking-wider">
+                    {project.category} · {project.year}
+                  </span>
+                  <h3 class="text-2xl font-slab font-bold text-text-cream mt-1">
+                    {project.title}
+                  </h3>
+                </div>
+              </div>
+
+              <p class="text-sm md:text-base text-vintage-cream-dark mb-4 leading-relaxed">
+                {project.description}
+              </p>
+
+              <ul class="space-y-2.5 text-sm text-vintage-cream-dark list-disc pl-5 mb-6">
+                {project.details.map((point) => (
+                  <li class="leading-relaxed">{point}</li>
+                ))}
+              </ul>
+
+              <div class="flex flex-wrap gap-2 mb-6">
+                {project.tech.map((tech) => (
+                  <span class="text-xs font-mono px-2.5 py-1 rounded bg-accent-amber/10 border border-accent-amber/30 text-accent-amber">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <div class="flex justify-end gap-3 pt-4 border-t border-white/10">
+                {project.links?.github && (
+                  <a
+                    href={project.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-2 border border-white/20 hover:border-accent-amber text-text-cream text-sm rounded transition-colors"
+                  >
+                    GitHub ↗
+                  </a>
+                )}
+                {project.links?.visit && (
+                  <a
+                    href={project.links.visit}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-2 border border-accent-amber/40 text-accent-amber hover:bg-accent-amber/10 text-sm rounded transition-colors"
+                  >
+                    Visit ↗
+                  </a>
+                )}
+                <button
+                  type="button"
+                  data-modal-close
+                  class="px-5 py-2 bg-accent-amber text-warm-grey font-semibold text-sm rounded hover:bg-vintage-amber-light transition-colors cursor-pointer"
+                >
+                  {t("project.close")}
+                </button>
+              </div>
+            </dialog>
           </article>
         ))}
       </div>
@@ -116,16 +285,43 @@ const projects = [
   </main>
 </MainLayout>
 
+<script>
+  document.querySelectorAll("[data-modal-open]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-modal-open");
+      if (!id) return;
+      const dialog = document.getElementById(id) as HTMLDialogElement | null;
+      dialog?.showModal();
+    });
+  });
+
+  document.querySelectorAll("dialog.project-dialog").forEach((el) => {
+    const dialog = el as HTMLDialogElement;
+    dialog.querySelector("[data-modal-close]")?.addEventListener("click", () => {
+      dialog.close();
+    });
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  });
+</script>
+
 <style>
   .delay-200 {
     animation-delay: 200ms;
   }
-  
+
   @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
-  
+
   .animate-fade-in-up {
     animation: fadeInUp 0.8s ease-out forwards;
   }
